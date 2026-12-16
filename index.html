@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07080d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Ortho vs Anesthesia vs Batman</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2307080d' width='32' height='32'/%3E%3Cpath d='M6 22 L16 6 L26 22' fill='none' stroke='%23f0c14a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="c" aria-label="Gotham night race"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="boot" role="status">Charging the vaporizer…</div>
+
+  <!-- Original line work, shared by the grid, pit screens and race controls. -->
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="pulse" fill="none" stroke="currentColor" stroke-width="3" d="M0 16h20l5-6 5 9L37 1l6 28 6-13h27"/>
+      <path id="forward" d="M0 0h7l8 10-8 10H0l8-10zm12 0h7l8 10-8 10h-7l8-10z"/>
+      <path id="bolt" d="M14 0H7L2 13h6L6 24l12-15h-7z"/>
+      <path id="aid" d="M8 0h8v8h8v8h-8v8H8v-8H0V8h8z"/>
+      <g id="art-succ"><path d="M15 0 3 14h7L8 24 21 9h-8z"/></g>
+      <g id="art-propofol"><path d="M4 18a4 4 0 0 1 0-8 6 6 0 0 1 11-3 5 5 0 0 1 5 4 4 4 0 0 1 0 7zM3 20h15v2H3z"/></g>
+      <g id="art-sevo"><circle cx="9" cy="14" r="8"/><circle cx="18" cy="5" r="4"/><circle cx="21" cy="15" r="2"/></g>
+      <path id="art-airway" d="M12 1 2 4v6q0 9 10 13 10-4 10-13V4zM11 7h2v4h4v2h-4v4h-2v-4H7v-2h4z" fill-rule="evenodd"/>
+      <path id="art-saw" fill-rule="evenodd" d="M12 0l2 4 5-2v5l5 1-3 4 3 5-6 1v5l-5-2-3 3-2-5-6 1 1-5-3-3 4-3-2-5 6 1zM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>
+      <path id="art-hammer" d="M1 19 12 8l4 4L5 23zm7-14 5-5 11 11-5 5z"/>
+      <path id="art-cast" d="M0 3h10v5H0zm12 0h12v5H12zM0 10h5v5H0zm7 0h10v5H7zm12 0h5v5h-5zM0 17h10v5H0zm12 0h12v5H12z"/>
+      <path id="art-spikes" d="M0 21 4 5l4 16 4-19 4 19 4-16 4 16z"/>
+      <path id="art-rang" d="M0 6 20 9l4 3-4 3-20 3 13-6z"/>
+      <path id="art-grapple" d="M2 19 15 6h-5l3-4h10v10l-4 3v-5L6 23z"/>
+      <pattern id="checks" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path fill="#f3f9f8" d="M0 0h8v8H0zm8 8h8v8H8z"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <div class="eyebrow event-name"><svg viewBox="0 0 56 24" aria-hidden="true"><path fill="url(#checks)" d="M0 0h56v24H0z"/></svg>Gotham General <span>Night Grand Prix</span></div>
+      <h1 aria-label="Ortho vs Anesthesia vs Batman">
+        <!-- Hand-drawn, slanted display lettering, independent of installed fonts. -->
+        <svg viewBox="0 0 788 374" aria-hidden="true" focusable="false" fill-rule="evenodd">
+          <defs>
+            <path id="a" d="M0 90 20 0h40l20 90H55l-3-17H28l-3 17ZM32 54h16l-7-35h-2Z"/>
+            <path id="b" d="M0 0h60l13 13v22l-9 9 11 10v22L61 90H0Zm24 19v17h22l3-3V22l-3-3Zm0 35v17h23l4-4V58l-4-4Z"/>
+            <path id="e" d="M0 0h63v20H24v15h35v19H24v16h39v20H0Z"/>
+            <path id="h" d="M0 0h24v34h24V0h24v90H48V55H24v35H0Z"/>
+            <path id="i" d="M0 0h24v90H0Z"/>
+            <path id="m" d="M0 0h29l17 37L63 0h29v90H69V39L51 77H40L23 39v51H0Z"/>
+            <path id="n" d="M0 0h24l29 47V0h23v90H53L23 43v47H0Z"/>
+            <path id="o" d="M0 15 15 0h44l15 15v60L59 90H15L0 75Zm24 9v42l4 4h18l4-4V24l-4-4H28Z"/>
+            <path id="r" d="M0 0h60l14 14v32L60 59l17 31H50L36 61H24v29H0Zm24 20v21h22l4-4V24l-4-4Z"/>
+            <path id="s" d="M0 14 14 0h42l14 14v14H46v-5l-3-3H27l-3 3v8l4 3 30 5 12 12v25L56 90H13L0 77V62h24v5l3 3h16l3-3v-8l-4-3-30-5L0 39Z"/>
+            <path id="t" d="M0 0h68v21H46v69H22V21H0Z"/>
+            <path id="v" d="M0 0h25l13 68h2L53 0h25L57 90H21Z"/>
+            <g id="versus"><use href="#v"/><use href="#s" x="81"/></g>
+            <g id="ortho"><use href="#o"/><use href="#r" x="80"/><use href="#t" x="157"/><use href="#h" x="230"/><use href="#o" x="308"/></g>
+            <g id="anesthesia"><use href="#a"/><use href="#n" x="84"/><use href="#e" x="166"/><use href="#s" x="235"/><use href="#t" x="310"/><use href="#h" x="383"/><use href="#e" x="461"/><use href="#s" x="530"/><use href="#i" x="606"/><use href="#a" x="634"/></g>
+            <g id="batman"><use href="#b"/><use href="#a" x="78"/><use href="#t" x="145"/><use href="#m" x="218"/><use href="#a" x="314"/><use href="#n" x="398"/></g>
+            <linearGradient id="saw" x2="0" y2="100%"><stop stop-color="#ffae63"/><stop offset=".7" stop-color="#ff7438"/><stop offset="1" stop-color="#ff512e"/></linearGradient>
+            <linearGradient id="gas" x2="0" y2="100%"><stop stop-color="#aaffe9"/><stop offset=".7" stop-color="#42efd8"/><stop offset="1" stop-color="#27ceb9"/></linearGradient>
+            <linearGradient id="armor" x2="0" y2="100%"><stop stop-color="#fff49d"/><stop offset=".65" stop-color="#ffda50"/><stop offset="1" stop-color="#ffb527"/></linearGradient>
+          </defs>
+          <g transform="translate(68 5) skewX(-10)" stroke-linejoin="round">
+            <g transform="scale(1.414 1.42)">
+              <use href="#ortho" y="5" fill="#7d2d1d"/>
+              <use href="#ortho" fill="url(#saw)" stroke="#ffd4a0" stroke-width=".9"/>
+            </g>
+            <g fill="#f7f7e9">
+              <path d="M562 25h153v6H562zm0 13h153v3H562z"/>
+              <use href="#versus" transform="translate(589 55) scale(.66)"/>
+            </g>
+            <g transform="translate(0 143)">
+              <use href="#anesthesia" y="6" fill="#116160"/>
+              <use href="#anesthesia" fill="url(#gas)" stroke="#d4fff7" stroke-width="1"/>
+            </g>
+            <g transform="translate(0 248)" fill="#f7f7e9">
+              <use href="#versus" transform="translate(5 13) scale(.64)"/>
+              <path d="M0 87h109v3H0zm0 10h109v6H0z"/>
+              <g transform="translate(124 0) scale(1.245 1.22)">
+                <use href="#batman" y="5" fill="#8b511b"/>
+                <use href="#batman" fill="url(#armor)" stroke="#fff9bd" stroke-width=".9"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </h1>
+      <div class="race-spec"><span>6 racers</span><span>3 laps</span><span>1 night shift</span></div>
+    </div>
+    <button id="btn-start" class="primary" type="button">Start engines<svg viewBox="0 0 27 20" aria-hidden="true"><use href="#forward"/></svg></button>
+    <footer>
+      <div class="controls-line"><kbd>WASD</kbd><i>/</i><kbd>↑↓←→</kbd> Drive <kbd>Space</kbd> Boost <kbd>Shift</kbd> Drift <kbd>E</kbd> Item <kbd>Esc</kbd> Pause</div>
+      <div class="dedication"><svg viewBox="0 0 76 32" aria-hidden="true"><use href="#pulse"/></svg>For Jason Feldman, DO</div>
+    </footer>
+  </section>
+
+  <section id="screen-char" class="screen select">
+    <div class="panel">
+      <header><div class="eyebrow"><span>01</span> / 02 &nbsp; Garage</div><h2>Choose a racer</h2></header>
+      <div id="char-cards" class="cards"></div>
+      <div class="row">
+        <p class="boss-note">Batman races solo.</p>
+        <button id="btn-char-next" class="primary" type="button">Choose track<svg viewBox="0 0 27 20" aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-track" class="screen select">
+    <div class="panel">
+      <header><div class="eyebrow"><span>02</span> / 02 &nbsp; Gotham</div><h2>Choose a circuit</h2></header>
+      <div id="track-cards" class="cards"></div>
+      <div class="row">
+        <button id="btn-back-char" class="ghost" type="button">Back</button>
+        <button id="btn-track-next" class="primary" type="button">Grid up<svg viewBox="0 0 27 20" aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen dialog">
+    <div class="panel pause-panel">
+      <div class="eyebrow"><svg viewBox="0 0 76 32" aria-hidden="true"><use href="#pulse"/></svg>Night Grand Prix</div>
+      <h2>Paused</h2>
+      <div class="row">
+        <button id="btn-resume" class="primary" type="button">Resume</button>
+        <button id="btn-restart" type="button">Restart race</button>
+        <button id="btn-quit" class="ghost" type="button">Title</button>
+      </div>
+      <div class="settings"><span>Graphics</span><span id="q-label">AUTO · HIGH</span></div>
+      <div id="qbtns">
+        <button type="button" data-q="auto">Auto</button>
+        <button type="button" data-q="0">Low</button>
+        <button type="button" data-q="1">Med</button>
+        <button type="button" data-q="2">High</button>
+      </div>
+      <button id="btn-sound" type="button">Sound on</button>
+      <div class="controls-line"><kbd>WASD</kbd> Drive <kbd>Space</kbd> Boost <kbd>Shift</kbd> Drift <kbd>E</kbd> Item <kbd>Esc</kbd> Pause</div>
+    </div>
+  </section>
+
+  <section id="screen-cutscene" class="screen dialog">
+    <div class="panel cut-card">
+      <div id="cut-team" class="eyebrow">Team</div>
+      <h2 id="cut-title">Win</h2>
+      <p id="cut-sub"></p>
+      <p id="cut-extra"></p>
+      <button id="btn-skip-cut" class="primary" type="button">See the board<svg viewBox="0 0 27 20" aria-hidden="true"><use href="#forward"/></svg></button>
+    </div>
+  </section>
+
+  <section id="screen-finish" class="screen dialog">
+    <div class="panel finish-panel">
+      <header>
+        <div id="finish-eyebrow" class="eyebrow">Checked</div>
+        <h2 id="finish-place">1ST</h2>
+        <p id="finish-label">YOU RAN THE CODE</p>
+        <p id="finish-new" hidden>New personal best</p>
+      </header>
+      <div class="times">
+        <div><span>Time</span><b id="finish-time">0:00.00</b></div>
+        <div><span>Your best</span><b id="finish-best">--:--.--</b></div>
+        <div><span>Track best</span><b id="finish-trackbest">--:--.--</b></div>
+      </div>
+      <p id="finish-splits"></p>
+      <ol id="finish-list"></ol>
+      <div class="row">
+        <button id="btn-play-again" class="primary" type="button">Play again</button>
+        <button id="btn-change" type="button">Change racer</button>
+        <button id="btn-to-title" class="ghost" type="button">Title</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <div id="countdown" hidden>3</div>
+    <div id="wrongway" hidden>Wrong way</div>
+    <div id="subtitle" hidden></div>
+    <div id="toast" hidden></div>
+    <div class="race-position">
+      <div id="pos">P1 / 6</div>
+      <div id="lap">LAP 1 / 3</div>
+    </div>
+    <div class="clock">
+      <div id="time">0:00.00</div>
+      <div id="zone"></div>
+    </div>
+    <div id="speedbox">
+      <div id="speed">0</div><span>km/h</span>
+      <div id="boost"><div id="boost-fill"></div></div>
+      <div class="boost-label"><svg viewBox="0 0 20 24" aria-hidden="true"><use href="#bolt"/></svg>Boost</div>
+    </div>
+    <div id="item" class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><use id="item-symbol" href="#aid"/></svg><span id="item-name">EMPTY</span></div>
+    <div class="radar"><canvas id="map" width="180" height="180"></canvas><div id="fps"></div></div>
+    <button id="btn-pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  </div>
+
+  <div id="touch">
+    <div class="cluster steering">
+      <div class="tbtn" data-hold="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2v20L4 12z"/></svg></div>
+      <div class="tbtn" data-hold="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l16-10z"/></svg></div>
+      <div class="tbtn" data-hold="drift">Drift</div>
+    </div>
+    <div class="cluster pedals">
+      <div class="tbtn" data-hold="brake">Brake</div>
+      <div class="tbtn gas" data-hold="gas">Gas</div>
+      <div class="tbtn" data-tap="boost"><svg viewBox="0 0 20 24" aria-hidden="true"><use href="#bolt"/></svg>Boost</div>
+      <div class="tbtn" data-tap="item"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#aid"/></svg>Item</div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/tracks.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/cars.js"></script>
+  <script src="js/rainway.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/trackside.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/wake.js"></script>
+  <script src="js/lighting.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

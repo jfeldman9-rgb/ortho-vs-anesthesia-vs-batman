@@ -1,0 +1,13 @@
+{
+  "name": "ortho-vs-anesthesia-vs-batman",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A night street race for Dr. Jason Feldman and friends.",
+  "scripts": {
+    "start": "python3 -m http.server 8765",
+    "test": "node test/playtest.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}
